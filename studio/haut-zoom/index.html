@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duygu Beauty · Unter die Haut (Vorschau)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121211">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Josefin Sans';font-weight:300;src:url(../fonts/josefin-sans-latin-300-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Josefin Sans';font-weight:600;src:url(../fonts/josefin-sans-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{--bg:#121211;--text:#F2EDEB;--muted:#A8A19E;--pink:#D88FA0;--pink-l:#E8B0BE}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Josefin Sans',system-ui,sans-serif}
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#121211cc,transparent)}
+.top img{height:40px;width:auto}
+.top a.cta{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--pink);padding:10px 16px;border-radius:40px;text-decoration:none}
+.zoom{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,0) 40%,rgba(18,18,17,.85) 100%);pointer-events:none}
+.intro{position:absolute;left:0;right:0;bottom:12vh;padding:0 24px;text-align:center;transition:opacity .2s linear}
+.eb{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink);font-weight:600}
+h1,h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:14px 0 0}
+h1{font-size:clamp(54px,15vw,120px)}
+h2{font-size:clamp(46px,13vw,104px)}
+.pk{color:var(--pink)}
+.hint{margin-top:22px;font-size:13px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.hint span{display:inline-block;animation:b 1.6s ease-in-out infinite}
+@keyframes b{50%{transform:translateY(6px)}}
+.reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;opacity:0;pointer-events:none}
+.reveal p{max-width:460px;margin:22px auto 0;font-size:18px;line-height:1.55;color:var(--muted);font-weight:300}
+.reveal .btn{pointer-events:auto;display:inline-block;margin-top:30px;background:var(--pink);color:var(--bg);font-weight:600;text-decoration:none;padding:16px 28px;border-radius:40px;letter-spacing:.06em}
+.after{padding:80px 24px 120px;text-align:center;color:var(--muted)}
+.after a{color:var(--pink)}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);font-size:13px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;transition:opacity .5s}
+</style>
+</head>
+<body>
+<header class="top"><a href="../"><img src="../img/logo-dark.png" alt="Duygu Beauty"></a><a class="cta" href="https://www.planity.com/de-DE/duygu-beauty-76571-gaggenau" id="book">Termin</a></header>
+
+<section class="zoom" id="zoom">
+  <div class="stage">
+    <canvas id="c"></canvas>
+    <div class="shade" id="shade"></div>
+    <div class="intro" id="intro">
+      <div class="eb">Hautästhetik · Gaggenau</div>
+      <h1>Premium Beauty.<br><span class="pk">Echte Ergebnisse.</span></h1>
+      <div class="hint">Scroll <span>↓</span></div>
+    </div>
+    <div class="reveal" id="reveal">
+      <div class="eb">KI-Hautanalyse</div>
+      <h2>Wir sehen, was du<br><span class="pk">im Spiegel nicht siehst.</span></h2>
+      <p>Feuchtigkeit, Poren, Pigmente, Elastizität. Gemessen, nicht geraten. Danach weißt du genau, was deine Haut braucht.</p>
+      <a class="btn" href="../hautanalyse-gaggenau/">Hautanalyse ansehen</a>
+    </div>
+    <div class="load" id="load">Lädt …</div>
+  </div>
+</section>
+
+<section class="after"><p>Vorschau · Hier geht die normale Seite weiter. <a href="../">Zur Studio-Seite</a></p></section>
+
+<script>
+(()=>{
+  const N=97, pad=n=>String(n).padStart(3,'0');
+  const c=document.getElementById('c'), x=c.getContext('2d');
+  const intro=document.getElementById('intro'), reveal=document.getElementById('reveal'), shade=document.getElementById('shade'), load=document.getElementById('load');
+  const zoom=document.getElementById('zoom');
+  const imgs=new Array(N); let loaded=0, cur=-1;
+  const wide=matchMedia('(min-width:900px)').matches;
+  const dir=wide?'fw/':'f/';
+  function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;cur=-1;draw()}
+  function cover(img){const cw=c.width,ch=c.height,r=Math.max(cw/img.naturalWidth,ch/img.naturalHeight);const w=img.naturalWidth*r,h=img.naturalHeight*r;x.drawImage(img,(cw-w)/2,(ch-h)/2,w,h)}
+  function progress(){const r=zoom.getBoundingClientRect();const total=zoom.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/total))}
+  function draw(){
+    const p=progress();
+    const f=Math.min(N-1,Math.floor(Math.min(p/0.78,1)*(N-1)));
+    let i=f; while(i>0&&!(imgs[i]&&imgs[i].complete&&imgs[i].naturalWidth))i--;
+    if(i!==cur&&imgs[i]&&imgs[i].naturalWidth){x.fillStyle='#121211';x.fillRect(0,0,c.width,c.height);cover(imgs[i]);cur=i}
+    intro.style.opacity=Math.max(0,1-p/0.18);
+    const dark=Math.min(1,Math.max(0,(p-0.62)/0.18));
+    c.style.opacity=1-dark*0.85;
+    shade.style.opacity=1-dark;
+    const rv=Math.min(1,Math.max(0,(p-0.74)/0.14));
+    reveal.style.opacity=rv; reveal.style.transform=`translateY(${(1-rv)*24}px)`;
+    reveal.style.pointerEvents=rv>0.6?'auto':'none';
+  }
+  for(let k=0;k<N;k++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(k===0||loaded===N){draw()}if(loaded>N*0.25)load.style.opacity=0;setTimeout(()=>{if(load.style.opacity==='0')load.style.display='none'},600)};im.src=dir+pad(k+1)+'.webp';imgs[k]=im}
+  let tick=false; addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{draw();tick=false})}},{passive:true});
+  addEventListener('resize',size); size();
+})();
+</script>
+</body>
+</html>
