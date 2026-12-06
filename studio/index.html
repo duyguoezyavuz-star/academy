@@ -92,10 +92,11 @@ body.moved .cur,body.moved .cur-ring{opacity:1}
 .hz-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;opacity:0;pointer-events:none}
 .hz-reveal .eyebrow{margin-bottom:18px}
 .hz-reveal p{max-width:470px;margin:24px auto 0;color:var(--muted)}
-.hero:not(.in) .w,.hero:not(.in) .fx,.hero:not(.in) .photo .img,.hero:not(.in) .rating,.hero:not(.in) .swatch{animation-play-state:paused}
+.hero:not(.in) .w,.hero:not(.in) .fx,.hero:not(.in) .swatch{animation-play-state:paused}
 .hz-reveal .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;background:radial-gradient(700px 500px at 75% 45%,rgba(216,143,160,.14),transparent 70%),var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero{position:relative;display:flex;align-items:center;padding:120px 0 100px;overflow:hidden;background:radial-gradient(700px 500px at 75% 45%,rgba(216,143,160,.14),transparent 70%),var(--bg)}
+.hero .lead{max-width:560px}
+.hero .wrap{display:block;width:100%}
 .hero .copy{position:relative;z-index:2}
 .swatch{position:absolute;left:-40px;top:30px;width:min(600px,92%);height:auto;z-index:-1;opacity:0;filter:blur(18px);transform:scale(.92) rotate(-4deg);animation:swatchIn 1.8s .2s var(--ease) forwards;will-change:transform}
 @keyframes swatchIn{to{opacity:.42;filter:blur(0);transform:none}}
@@ -108,16 +109,13 @@ body.moved .cur,body.moved .cur-ring{opacity:1}
 .hero .fx{opacity:0;animation:wIn 1.2s var(--ease) forwards}
 .hero .fx.a{animation-delay:.9s}.hero .fx.b{animation-delay:1.05s}.hero .fx.e{animation-delay:.05s}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .me{display:inline-block;margin-top:22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}.hero .me:hover{color:var(--pink);border-color:var(--pink)}
-.photo{position:relative;justify-self:center;width:min(430px,100%);aspect-ratio:4/5;will-change:transform}
-.photo .img{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);animation:wipe 1.6s .3s var(--ease) forwards}
+.hero .foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:30px}
+.hero .me{display:inline-block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}.hero .me:hover{color:var(--pink);border-color:var(--pink)}
 @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-.photo .img img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transform:scale(1.25);animation:zoomOut 2.6s .3s var(--ease) forwards;filter:saturate(.9)}
 @keyframes zoomOut{to{transform:scale(1.05)}}
-.photo .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,18,17,.55))}
-.rating{position:absolute;left:-34px;bottom:44px;background:rgba(26,25,24,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:14px 20px 10px;z-index:3;opacity:0;animation:wIn 1s 1.4s var(--ease) forwards,float 5s 2.4s ease-in-out infinite}
-.rating b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;color:var(--pink)}
-.rating span{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.rating{display:inline-flex;align-items:baseline;gap:12px;text-decoration:none}
+.rating b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--pink)}
+.rating span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 @keyframes float{50%{transform:translateY(-8px)}}
 .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:22px;height:36px;border:1px solid rgba(255,255,255,.3);border-radius:12px}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:var(--pink);border-radius:2px;animation:wheel 1.8s ease-in-out infinite}
@@ -125,8 +123,6 @@ body.moved .cur,body.moved .cur-ring{opacity:1}
 @media (max-width:900px){
   .hero{padding:110px 0 80px;min-height:auto}
   .hero .wrap{grid-template-columns:1fr;gap:56px}
-  .photo{width:min(330px,84%)}
-  .rating{left:-14px}
   .swatch{left:-16px;width:92%}
   .eyebrow{letter-spacing:.26em;font-size:12px}
   .scroll-hint{display:none}
@@ -312,8 +308,8 @@ footer.site a:hover{color:var(--pink)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}
-  .rv,.w,.hero .fx,.rating{opacity:1;filter:none;transform:none}
-  .wipe,.photo .img{clip-path:none}
+  .rv,.w,.hero .fx{opacity:1;filter:none;transform:none}
+  .wipe{clip-path:none}
   .swatch{opacity:.42;filter:none;transform:none}
   html{scroll-behavior:auto}
 }
@@ -370,11 +366,7 @@ footer.site a:hover{color:var(--pink)}
         <a class="btn" href="https://www.planity.com/de-DE/duygu-beauty-76571-gaggenau" target="_blank" rel="noopener">Termin buchen <span class="arr">→</span></a>
         <a class="btn ghost" href="gutschein/">Gutscheine</a>
       </div>
-      <a class="me fx b" href="ueber-mich/">Mehr über mich <span class="arr">→</span></a>
-    </div>
-    <div class="photo" id="photo">
-      <div class="img"><img src="img/duygu-suskin.jpg" alt="Duygu Özyavuz mit SU SKIN Bio-Microneedling Ampullen" width="1000" height="1339"></div>
-      <div class="rating"><b>4,9 ★</b><span>45 Google-Bewertungen</span></div>
+      <div class="foot fx b"><a class="rating" href="#bewertungen"><b>4,9 ★</b><span>45 Google-Bewertungen</span></a><a class="me" href="ueber-mich/">Mehr über mich <span class="arr">→</span></a></div>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
@@ -774,10 +766,9 @@ footer.site a:hover{color:var(--pink)}
       c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
     });
     // hero mouse parallax
-    var photo = document.getElementById('photo'), sw = document.getElementById('swatch');
+    var sw = document.getElementById('swatch');
     document.querySelector('.hero').addEventListener('pointermove', function(e){
       var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      photo.style.transform = 'translate(' + (x * -18) + 'px,' + (y * -14) + 'px)';
       sw.style.translate = (x * 26) + 'px ' + (y * 18) + 'px';
     });
     // custom cursor
