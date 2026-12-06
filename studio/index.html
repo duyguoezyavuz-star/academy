@@ -301,6 +301,7 @@ footer.site img{height:84px;width:auto}
 footer.site nav{display:flex;gap:26px;flex-wrap:wrap;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 footer.site a{text-decoration:none;transition:color .3s}
 footer.site a:hover{color:var(--pink)}
+@media (max-width:900px){footer.site{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
 
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;transform:translateY(160%);transition:transform .6s var(--ease);box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
 .fab.show{transform:none}
@@ -625,6 +626,7 @@ footer.site a:hover{color:var(--pink)}
   <div class="wrap">
     <img src="img/logo-dark.png" alt="Duygu Beauty" width="1004" height="668" loading="lazy">
     <nav aria-label="Behandlungen in Gaggenau" class="seo-links">
+      <a href="ueber-mich/">Über uns</a>
       <a href="kosmetikstudio-gaggenau/">Kosmetikstudio Gaggenau</a>
       <a href="microneedling-gaggenau/">Microneedling</a>
       <a href="aquafacial-gaggenau/">Aquafacial</a>
