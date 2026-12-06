@@ -76,16 +76,34 @@ body.moved .cur,body.moved .cur-ring{opacity:1}
 @media (max-width:900px){.links{display:none}.nav .logo img{height:48px}}
 
 /* ---------- Hero ---------- */
+/* Scroll-Zoom "Unter die Haut" */
+.hz{position:relative;height:420vh;background:var(--bg)}
+.hz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#121211 url(img/zoom/f/001.webp) center/cover no-repeat}
+@media (min-width:900px){.hz-stage{background-image:url(img/zoom/fw/001.webp)}}
+.hz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.35) 0%,rgba(18,18,17,0) 30%,rgba(18,18,17,0) 45%,rgba(18,18,17,.88) 100%);pointer-events:none}
+.hz-intro{position:absolute;left:0;right:0;bottom:11vh;text-align:center}
+.hz-intro .eyebrow{display:block;margin-bottom:18px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hz h1{font-size:clamp(58px,15vw,150px)}
+.hz h2{font-size:clamp(46px,12vw,118px)}
+.hz-hint{margin-top:24px;font-size:13px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+.hz-hint span{display:inline-block;animation:hzB 1.6s ease-in-out infinite}
+@keyframes hzB{50%{transform:translateY(6px)}}
+.hz-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;opacity:0;pointer-events:none}
+.hz-reveal .eyebrow{margin-bottom:18px}
+.hz-reveal p{max-width:470px;margin:24px auto 0;color:var(--muted)}
+.hero:not(.in) .w,.hero:not(.in) .fx,.hero:not(.in) .photo .img,.hero:not(.in) .rating,.hero:not(.in) .swatch{animation-play-state:paused}
+.hz-reveal .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;background:radial-gradient(700px 500px at 75% 45%,rgba(216,143,160,.14),transparent 70%),var(--bg)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .hero .copy{position:relative;z-index:2}
 .swatch{position:absolute;left:-40px;top:30px;width:min(600px,92%);height:auto;z-index:-1;opacity:0;filter:blur(18px);transform:scale(.92) rotate(-4deg);animation:swatchIn 1.8s .2s var(--ease) forwards;will-change:transform}
 @keyframes swatchIn{to{opacity:.42;filter:blur(0);transform:none}}
 .hero .eyebrow{display:block;margin-bottom:28px}
-.hero h1{font-size:clamp(66px,11.5vw,150px)}
+.hero h1,.hero h2{font-size:clamp(66px,11.5vw,150px)}
 .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.25em);animation:wIn 1.2s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .12s)}
 @keyframes wIn{to{opacity:1;filter:blur(0);transform:none}}
-.hero h1 .l2{color:var(--pink)}
+.hero h1 .l2,.hero h2 .l2{color:var(--pink)}
 .hero .lead{max-width:470px;margin:26px 0 36px;color:var(--muted)}
 .hero .fx{opacity:0;animation:wIn 1.2s var(--ease) forwards}
 .hero .fx.a{animation-delay:.9s}.hero .fx.b{animation-delay:1.05s}.hero .fx.e{animation-delay:.05s}
@@ -325,14 +343,33 @@ footer.site a:hover{color:var(--pink)}
 </header>
 
 <main id="top">
+<section class="hz" id="hz" aria-label="Premium Beauty. Echte Ergebnisse.">
+  <div class="hz-stage">
+    <canvas id="hzC" aria-hidden="true"></canvas>
+    <div class="hz-shade" id="hzShade"></div>
+    <div class="hz-intro wrap" id="hzIntro">
+      <span class="eyebrow">Hautästhetik · Gaggenau · seit 2015</span>
+      <h1>Premium Beauty.<br><span class="pink">Echte Ergebnisse.</span></h1>
+      <div class="hz-hint" aria-hidden="true">Scroll <span>↓</span></div>
+    </div>
+    <div class="hz-reveal" id="hzReveal">
+      <span class="eyebrow">KI-Hautanalyse</span>
+      <h2>Wir sehen, was du<br><span class="pink">im Spiegel nicht siehst.</span></h2>
+      <p>Feuchtigkeit, Poren, Pigmente, Elastizität. Gemessen, nicht geraten. Danach weißt du genau, was deine Haut braucht.</p>
+      <div class="ctas">
+        <a class="btn" href="hautanalyse-gaggenau/">Hautanalyse ansehen <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="hero">
   <div class="wrap">
     <div class="copy">
       <img class="swatch" id="swatch" src="img/swatch-dark.png" alt="" aria-hidden="true" width="900" height="280">
-      <span class="eyebrow fx e">Hautästhetik · Gaggenau · seit 2015</span>
-      <h1 aria-label="Premium Beauty. Echte Ergebnisse.">
-        <span aria-hidden="true"><span class="w" style="--i:0">Premium</span><br><span class="w" style="--i:1">Beauty.</span><br><span class="l2"><span class="w" style="--i:2">Echte</span> <span class="w" style="--i:3">Ergebnisse.</span></span></span>
-      </h1>
+      <span class="eyebrow fx e">Dein Weg bei mir</span>
+      <h2 aria-label="Erst messen. Dann behandeln.">
+        <span aria-hidden="true"><span class="w" style="--i:0">Erst</span><br><span class="w" style="--i:1">messen.</span><br><span class="l2"><span class="w" style="--i:2">Dann</span> <span class="w" style="--i:3">behandeln.</span></span></span>
+      </h2>
       <p class="lead fx a">Erst schauen wir mit der KI-Hautanalyse, was deine Haut wirklich braucht. Dann planen wir deine Behandlung – von SU SKIN bis Signature Ritual.</p>
       <div class="ctas fx b">
         <a class="btn" href="https://www.planity.com/de-DE/duygu-beauty-76571-gaggenau" target="_blank" rel="noopener">Termin buchen <span class="arr">→</span></a>
@@ -772,6 +809,37 @@ footer.site a:hover{color:var(--pink)}
       el.addEventListener('pointerleave', function(){ ring.classList.remove('big'); });
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var N=97, sec=document.getElementById('hz'), c=document.getElementById('hzC'), x=c.getContext('2d');
+  var intro=document.getElementById('hzIntro'), rev=document.getElementById('hzReveal'), shade=document.getElementById('hzShade');
+  var dir=matchMedia('(min-width:900px)').matches?'img/zoom/fw/':'img/zoom/f/';
+  var imgs=[], cur=-1, tick=false, drawn=false;
+  function pad(n){return ('00'+n).slice(-3)}
+  function ok(im){return im&&im.complete&&im.naturalWidth}
+  function size(){var d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;cur=-1;draw()}
+  function cover(im){var r=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
+  function draw(){
+    var r=sec.getBoundingClientRect(), tot=sec.offsetHeight-innerHeight;
+    if(r.bottom<0)return;
+    var p=Math.min(1,Math.max(0,-r.top/tot));
+    var i=Math.min(N-1,Math.floor(Math.min(p/.78,1)*(N-1)));
+    while(i>0&&!ok(imgs[i]))i--;
+    if(i!==cur&&ok(imgs[i])){x.clearRect(0,0,c.width,c.height);cover(imgs[i]);cur=i;if(!drawn){drawn=true;c.parentNode.style.backgroundImage='none'}}
+    intro.style.opacity=Math.max(0,1-p/.18);
+    var dark=Math.min(1,Math.max(0,(p-.62)/.18));
+    c.style.opacity=1-dark*.85; shade.style.opacity=1-dark*.6;
+    var rv=Math.min(1,Math.max(0,(p-.74)/.14));
+    rev.style.opacity=rv; rev.style.transform='translateY('+((1-rv)*24)+'px)';
+    rev.style.pointerEvents=rv>.6?'auto':'none';
+  }
+  for(var k=0;k<N;k++){(function(k){var im=new Image();im.decoding='async';im.onload=function(){if(k===0||k%12===0)draw()};im.src=dir+pad(k+1)+'.webp';imgs[k]=im})(k)}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){draw();tick=false})}},{passive:true});
+  addEventListener('resize',size); size();
+  var hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){hero.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(hero)}else hero.classList.add('in');
 })();
 </script>
 </body>
